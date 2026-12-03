@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Notice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <section id="splash" class="screen">
+    <h1 class="logo">Campus Notice</h1>
+    <div class="loader"></div>
+    <p>Welcome to our Campus</p>
+  </section>
+
+  <!-- Login -->
+  <section id="login" class="screen hidden">
+    <form id="logForm" class="card">
+      <h2>Log in</h2>
+      <input name="email" type="email"
+        placeholder="Email" required>
+      <input name="password" type="password"
+        placeholder="Password" required>
+      <button type="submit">Log in</button>
+      <p id="logMsg" class="message"></p>
+      <a href="#" id="toRegister">Create an account</a>
+    </form>
+  </section>
+
+  <!-- Register -->
+  <section id="register" class="screen hidden">
+    <form id="regForm" class="card">
+      <h2>Create Account</h2>
+      <input name="name" type="text"
+        placeholder="Full Name" required>
+      <input name="email" type="email"
+        placeholder="Email" required>
+      <input name="password" type="password"
+        placeholder="Password" minlength="6" required>
+      <button type="submit">Register</button>
+      <p id="regMsg" class="message"></p>
+      <a href="#" id="toLogin">Already have an account? Log in</a>
+    </form>
+  </section>
+
+  <!-- HOME PAGE -->
+  <section id="home" class="hidden">
+
+    <header class="navbar">
+      <h2>Campus Notice</h2>
+      <div>
+        <button id="homeTheme">Dark</button>
+        <button id="logout">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <div class="welcome-card">
+        <h1 id="welcomeText">Welcome!</h1>
+        <p>Stay updated with the latest campus announcements.</p>
+      </div>
+
+      <h2>Campus Dashboard</h2>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h3 id="noticeCount">0</h3>
+          <p>Total Notices</p>
+        </div>
+        <div class="stat-card">
+          <h3>📢</h3>
+          <p>Campus Updates</p>
+        </div>
+      </div>
+
+      <!-- ADD NOTICE -->
+      <section class="notice-form card">
+        <h2>Post a Campus Notice</h2>
+
+        <form id="noticeForm">
+          <input type="text" name="title"
+            placeholder="Notice Title" required>
+
+          <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Academic</option>
+            <option>Events</option>
+            <option>Important</option>
+            <option>General</option>
+          </select>
+
+          <textarea name="content"
+            placeholder="Write your announcement here..."
+            required></textarea>
+
+          <button type="submit">Publish Notice</button>
+        </form>
+      </section>
+
+      <!-- NOTICE BOARD -->
+      <section class="notice-board">
+        <h2>📢 Latest Campus Notices</h2>
+
+        <div id="noticeList" class="notice-list">
+        </div>
+      </section>
+
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
